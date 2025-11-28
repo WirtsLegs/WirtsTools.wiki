@@ -1,5 +1,3 @@
-# **UNDER CONSTRUCTION**
-
 Welcome to the WirtsTools Wiki, this wiki should give you everything you need to get started using the script
 
 # What Is WirtsTools?
