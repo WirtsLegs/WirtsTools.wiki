@@ -113,7 +113,9 @@ WT.weapon.impactInZone(filter,"impact_zone","impactCounter")
 ``` 
 this will increment a flag called "impactCounter" with each impact in a zone called "impact_zone" that matches the defined filter  
 
-### Weapon Impact Near
+# Features
+
+## Weapon Impact Near
 This feature is designed to detect when a weapon impacts the ground near a unit or group, (note that for performance reasons impact is defined as the weapon being destroyed within 15meters of the ground).  
 
 This will increment a flag with each weapon impact within a defined range of either a single unit, or any unit in a group, that matches the defined filter  
@@ -131,7 +133,7 @@ WT.weapon.impactNear("badGuy-1",filter,100,"impactCounter")
 ```
 this will increment a flag called "impactCounter" with each impact within 100 meters of any unit in the group named "badGuy-1" which match the provided filter  
 
-### Weapon Near
+## Weapon Near
 This feature is designed to detect when a weapon flies near a target  
 
 This will set a flag based on the amount of weapons currently within a given range from target, it accepts groups or units but for performance reasons when using a group it only uses the group leader for checks  
@@ -149,7 +151,7 @@ WT.weapon.near("badGuy-1",filter,500,"weaponsNear")
 ``` 
 this will keep a flag called "weaponsNear" set to a count of the amount of weapons within 500 meters of the leader of the group named "badGuy-1" which match the provided filter  
 
-### Weapon in Zone
+## Weapon in Zone
 This feature is designed to detect weapons in a zone  
 
 This will set a flag based on the amount of weapons currently within a given zone  
@@ -165,14 +167,14 @@ Example assuming we have a defined filter named filter
 WT.weapon.inZone(filter,"ADIZ_1","weaponsInADIZ")
 ``` 
 This will keep a flag called "weaponsInADIZ" set to a count of the amount of weapons within a zone called "ADIZ_1"  
-### Weapon Shot
+## Weapon Shot
 This is a simple shot counter that works with the weapon filters, the flag will be incremented each time a weapon that passes the filter is fired
 **filter** `<WT.weapon.filter>`: Pass it a filter  
 **flag** `<String>`: name of the flag to use 
 ```lua
 WT.weapon.shot(filter,flag)
 ```
-### Weapon Hit
+## Weapon Hit
 This feature is designed increment a flag for each time a weapon hits a given target  
   
 This is really designed for very large targets like ships where impactNear with a very small distance isn't appropriate as a proxy for a hit  
