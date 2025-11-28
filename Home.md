@@ -1,4 +1,7 @@
 # **UNDER CONSTRUCTION**
+
+Welcome to the WirtsTools Wiki, this wiki should give you everything you need to get started using the script
+
 # What Is WirtsTools?
 
 This script is a tool-set of sorts created as an amalgamation of scripts that I have produced over the years to enable my own and other's mission making. 
