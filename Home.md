@@ -32,7 +32,7 @@ These are features that set flags based on what happens in the world, they dont 
 
 ## Effects/Actions
 These are features that cause a direct effect in the mission, either by providing the players with options to do things, or automating tasks, controlling AI in certain ways, toggling options/settings etc.
-** *[Cover Me](https://github.com/WirtsLegs/WirtsTools/wiki/General-Features#cover-me):** Renders players in a group or coalition invisible to AI when they are within a given distance of AI of a given coalition. Basically get the ai groups around the players shot first.
+* **[Cover Me](https://github.com/WirtsLegs/WirtsTools/wiki/General-Features#cover-me):** Renders players in a group or coalition invisible to AI when they are within a given distance of AI of a given coalition. Basically get the ai groups around the players shot first.
 * **[Pop Flare](https://github.com/WirtsLegs/WirtsTools/wiki/General-Features#pop-flare):** Grants the players radio options to fire various coloured signal flares.
 * **[Invis Alt](https://github.com/WirtsLegs/WirtsTools/wiki/General-Features#invis-alt):** Renders the players invisible based on altitude, either above or below a given alt (pairs nicely with Stormtrooper).
 * **[Suppression](https://github.com/WirtsLegs/WirtsTools/wiki/General-Features#suppression):** Basic suppression feature that toggles ROE based on damage/hits and death within a AI group.
