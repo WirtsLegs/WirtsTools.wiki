@@ -97,6 +97,8 @@ A final point on performance, I did a lot to minimize impact, and indeed you sho
 
 ### Advanced: Custom Functions for Weapon Features
 
+Special note, this is a more advanced aspect of the feature that is not required for most use-cases, it exists for those that wish to take advantage of it
+
 Most weapon feature instances (such as those created by `WT.weapon.inZone`, `WT.weapon.near`, etc.) support adding custom functions that are called when certain events occur:
 
 - **addUpdateFunc(func)**: Called every time the weapon's position is updated (e.g., in flight).
