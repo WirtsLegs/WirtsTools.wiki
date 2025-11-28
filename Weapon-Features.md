@@ -98,7 +98,7 @@ Right ok, lets talk the actual instance types....
  
 # Features
 
-### Weapon Impact in Zone
+## Weapon Impact in Zone
 This feature is designed to detect when a weapon impacts the ground in a zone, (note that for performance reasons impact is defined as the weapon being destroyed within 15meters of the ground).  
 
 This works with both poly and circular zones, and will increment a flag with each weapon impact in the zone that matches the filter  
