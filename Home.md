@@ -12,8 +12,10 @@ This means it is not a replacement for great scripts like MIST and MOOSE, its mo
 
 This also means it is designed to be easily used by people with minimal to no programming/lua knowledge. If you can figure out how to use the DCS mission editor or fly a DCS module you can almost certainly easily figure out how to use it.
 
-Below you will find the list of features and links to the individual pages that describe how to make use of them.
 
+# Features
+
+Below you will find the list of features and links to the individual pages that describe how to make use of them, the features are broadly split into 2 groups.
 
 ## Detection/Reactions
 These are features that set flags based on what happens in the world, they dont inherently affect the mission, they simply set flags so that you can use what they detect to fire triggers etc in your mission.
