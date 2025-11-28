@@ -20,17 +20,17 @@ Below you will find the list of features and links to the individual pages that 
 ## Detection/Reactions
 These are features that set flags based on what happens in the world, they dont inherently affect the mission, they simply set flags so that you can use what they detect to fire triggers etc in your mission.
 
-### Weapon Impact In Zone
+### [Weapon Impact in Zone](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 This feature sets a flag equal to the number of impacts of specified weapon(s) detected in a given zone.
-### Weapon Impact Near
+### [Weapon Impact Near](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 This feature increments a flag based on specific weapons impacting near a given unit or group.
-### Weapon Near
+### [Weapon Near](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 Will update a flag to be equal to the amount of specified weapon(s) that are actively within a given distance of a unit or group.
-### Weapon In Zone
+### [Weapon In Zone](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 Will update a flag to be equal to the amount of specified weapon(s) that are actively within a given zone.
-### Weapon Shot
+### [Weapon Shot](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 Will increment a flag when weapons you specify are fired.
-### Weapon Hit
+### [Weapon Hit](https://github.com/WirtsLegs/WirtsTools/wiki/Weapon-Features)
 Will increment a flag when weapons you specify hit a specific target.
 ### Percent Alive
 This feature will update a flag value between 0 and 100 based on the percentage of a given group or list of groups that is currently alive.
