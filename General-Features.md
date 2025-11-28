@@ -1,11 +1,15 @@
-## Pop Flare
-This is a simple script that will give your players a F10 option to fire a signal flare (choosing a colour), init function is  
+## Percent Alive  
+Updates a flag with the overall percent (0 - 100) of the units in the designated groups that are alive.  
 
-**side** `<Number>`: Which side to apply to, use 1 for redfor, 2 for blufor  
+**groups** `<table>`: table of the group names you want this to apply to  
+**flag** `<string>`: the name of the flag you want the alive status to be updated through  
 ```lua
-WT.popFlare.setup(side)
-```
-run multiple times if you want it to work for both sides  
+WT.percentAlive.setup(groups,flag)
+```  
+Example  
+```lua
+WT.percentAlive.setup({"SMERCH-1","SMERCH-2","SMERCH-3"},"smerch_groups") --will update a flag called 'smerch_groups' based on the percentage of the those groups that are alive
+```  
 
 ## Player Near
 Increment a flag for every second that a player is within a defined distance of a defined AI group
@@ -21,51 +25,7 @@ Examples
 ```lua
 WT.playerNear.setup("target-1",2,"flag1",1000) --this will increment flag1 whenever any players are near the group target-1
 WT.playerNear.setup("target-1",{"player"},"flag2",500) --this will increment the flag only when the specific given group is within range
-```
-
-## Cover Me
-renders players invisible when there is an allied AI aircraft within a defined range of the player
-
-**group** `<string>`: group that is covered by AI (1 or 2 for all player redfor or player blufor respectively)  
-**coalition** `<Number>`: coalition of AI players you want to be able to provide cover  
-**distance** `<Number>`: distance in meters they must be within to be covered  
-```lua
-WT.coverMe.setup(group,coalition,distance)
-```
-
-## Invis Alt
-Toggles invisibility when units go below(or above) a given AGL, note that since invis is at a group level this
-only works properly when each unit is in a group of 1  
-**alt** `<Number>`: altitude (AGL) below which a group should be invisible  
-**side** `<Number>`: coalition enum (1 for red or 2 for blue) will apply to all players on that side  
-**higher** `<bool>`: if true will make the groups invisible if they are above the alt instead of below it  
-```lua
-WT.invisAlt.setup(alt,side,higher)
-```
-
-## Suppression
-suppresses ground units when they are shot at, not that it has no wway of knowing the current ROEs so if they are already weapons hold they will go weapons free when shot, after suppression ends as a result,is extremely basic, all hits work so yes infantry can suppress a tank, will iterate on later
-
-**hit** `<Number>`: suppression time on hit in seconds  
-**kill** `<Number>`: suppression time on kill in seconds  
-**all** `<boolean>`: should we apply to all ground units or only those whose group name starts with SUP_  
-**side** `<Number>`: 1 for red 2 for blue, nil for both  
-**ai** `<boolean>`: if false then suppression only happens when shot by a player unit  
-```lua
-WT.suppression.setup(hit,kill,all,side,ai)
-```
-
-Examples:
-```lua
-WT.suppression.setup(2,5,true,1,false) --2 seconds suppression on hit, 5 on unit death, apply to all ground units, in red coalition, and only apply it if shot by a player
-WT.suppression.setup(2,5,false,1,false) --2 seconds suppression on hit, 5 on unit death, apply to only ground units whose group name starts with SUP_, in red coalition, and only apply it if shot by a player
-```
-
-## Missile Death  
-simple function that makes sure that any unit hit by a missile dies (good for time rtavel missions, warbirds are weirdly resilient to missiles)
-```lua
-WT.missileDeath.setup()
-```
+```  
 
 ## Kill Switch  
 For multiplayer missions its nice to have F10 radio options as backups/killswitches so you can salvage the mission if something breaks or say for example SEAD flight all crash, but its not great when those options are exposed to 30 curious pilots fiddling in the radio menu or people that use VAICOM and thus constantly randomly trigger every possible radio option
@@ -79,6 +39,60 @@ This function lets you assign radio options based on player name, they will be a
 ```lua
 WT.killswitch.setup(player,name,flag,singleUse)
 ```
+
+## Cover Me
+renders players invisible when there is an allied AI aircraft within a defined range of the player
+
+**group** `<string>`: group that is covered by AI (1 or 2 for all player redfor or player blufor respectively)  
+**coalition** `<Number>`: coalition of AI players you want to be able to provide cover  
+**distance** `<Number>`: distance in meters they must be within to be covered  
+```lua
+WT.coverMe.setup(group,coalition,distance)
+```
+
+## Pop Flare
+This is a simple script that will give your players a F10 option to fire a signal flare (choosing a colour), init function is  
+
+**side** `<Number>`: Which side to apply to, use 1 for redfor, 2 for blufor  
+```lua
+WT.popFlare.setup(side)
+```
+run multiple times if you want it to work for both sides  
+
+## Invis Alt
+Toggles invisibility when units go below(or above) a given AGL, note that since invis is at a group level this
+only works properly when each unit is in a group of 1  
+**alt** `<Number>`: altitude (AGL) below which a group should be invisible  
+**side** `<Number>`: coalition enum (1 for red or 2 for blue) will apply to all players on that side  
+**higher** `<bool>`: if true will make the groups invisible if they are above the alt instead of below it  
+```lua
+WT.invisAlt.setup(alt,side,higher)
+```  
+
+## Suppression
+suppresses ground units when they are shot at, not that it has no wway of knowing the current ROEs so if they are already weapons hold they will go weapons free when shot, after suppression ends as a result,is extremely basic, all hits work so yes infantry can suppress a tank, will iterate on later
+
+**hit** `<Number>`: suppression time on hit in seconds  
+**kill** `<Number>`: suppression time on kill in seconds  
+**all** `<boolean>`: should we apply to all ground units or only those whose group name starts with SUP_  
+**side** `<Number>`: 1 for red 2 for blue, nil for both  
+**ai** `<boolean>`: if false then suppression only happens when shot by a player unit  
+```lua
+WT.suppression.setup(hit,kill,all,side,ai)
+```  
+
+Examples:
+```lua
+WT.suppression.setup(2,5,true,1,false) --2 seconds suppression on hit, 5 on unit death, apply to all ground units, in red coalition, and only apply it if shot by a player
+WT.suppression.setup(2,5,false,1,false) --2 seconds suppression on hit, 5 on unit death, apply to only ground units whose group name starts with SUP_, in red coalition, and only apply it if shot by a player
+```
+
+## Missile Death  
+simple function that makes sure that any unit hit by a missile dies (good for time rtavel missions, warbirds are weirdly resilient to missiles)
+```lua
+WT.missileDeath.setup()
+```
+
   
 ## Tasking  
 Call when you want to drop a new mission into a group, designed to have taskings defined via late activation groups you never activate
@@ -130,19 +144,6 @@ Example
 ```lua
 WT.MLRS.setup({"SMERCH-1","SMERCH-2","SMERCH-3"}) --will function only when MLRS units in groups names SMERCH-1, SMERCH-2, or SMERCH-3 fire
 WT.MLRS.setup(nil) --will function on all MLRS launches
-```  
-
-## Percent Alive  
-Updates a flag with the overall percent (0 - 100) of the units in the designated groups that are alive.  
-
-**groups** `<table>`: table of the group names you want this to apply to  
-**flag** `<string>`: the name of the flag you want the alive status to be updated through  
-```lua
-WT.percentAlive.setup(groups,flag)
-```  
-Example  
-```lua
-WT.percentAlive.setup({"SMERCH-1","SMERCH-2","SMERCH-3"},"smerch_groups") --will update a flag called 'smerch_groups' based on the percentage of the those groups that are alive
 ```  
 
 ## Ejection Cleanup
