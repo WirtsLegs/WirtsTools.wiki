@@ -94,6 +94,38 @@ note that all instances default activated at time of creation.
 
 A final point on performance, I did a lot to minimize impact, and indeed you should be able to run a lot of these features at once (or many instances) without issue, but one of the performance considerations means that any instances created will NOT detect/fire on weapons that were already in flight at time of the instance being created  
 
+
+### Advanced: Custom Functions for Weapon Features
+
+Most weapon feature instances (such as those created by `WT.weapon.inZone`, `WT.weapon.near`, etc.) support adding custom functions that are called when certain events occur:
+
+- **addUpdateFunc(func)**: Called every time the weapon's position is updated (e.g., in flight).
+- **addChangeFunc(func)**: Called when the weapon's status changes for the instance (e.g., enters/leaves zone/range, impact, etc.).
+
+Each function receives a single table argument containing:
+- `instance`: the instance object
+- `weapon`: the weapon object (or event)
+
+**Example:**
+```lua
+local filter = WT.weapon.newFilter()
+local inst = WT.weapon.inZone(filter, "ZoneName", "flagName")
+
+inst:addUpdateFunc(function(args)
+    -- Called every update for each weapon in the zone
+    local weapon = args.weapon
+    local instance = args.instance
+    -- Custom logic here
+end)
+
+inst:addChangeFunc(function(args)
+    -- Called when a weapon enters or leaves the zone
+    local weapon = args.weapon
+    local instance = args.instance
+    -- Custom logic here
+end)
+```
+
 Right ok, lets talk the actual instance types.... 
  
 # Features
