@@ -2,6 +2,8 @@ All the weapon features use a unified filter system to define which weapons you 
 
 But don't worry it is all still pretty simple...
 
+# Weapon Filters
+
 So to get started with any of these features you need to start with defining a filter.  
 ```lua
 local filter=WT.weapon.newFilter() -- create a new filter and save it to a local variable 'filter'
