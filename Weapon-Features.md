@@ -94,7 +94,9 @@ note that all instances default activated at time of creation.
 
 A final point on performance, I did a lot to minimize impact, and indeed you should be able to run a lot of these features at once (or many instances) without issue, but one of the performance considerations means that any instances created will NOT detect/fire on weapons that were already in flight at time of the instance being created  
 
-Right ok, lets talk the actual instance types....  
+Right ok, lets talk the actual instance types.... 
+ 
+# Features
 
 ### Weapon Impact in Zone
 This feature is designed to detect when a weapon impacts the ground in a zone, (note that for performance reasons impact is defined as the weapon being destroyed within 15meters of the ground).  
@@ -112,8 +114,6 @@ example assuming we have a defined filter named filter
 WT.weapon.impactInZone(filter,"impact_zone","impactCounter")
 ``` 
 this will increment a flag called "impactCounter" with each impact in a zone called "impact_zone" that matches the defined filter  
-
-# Features
 
 ## Weapon Impact Near
 This feature is designed to detect when a weapon impacts the ground near a unit or group, (note that for performance reasons impact is defined as the weapon being destroyed within 15meters of the ground).  
